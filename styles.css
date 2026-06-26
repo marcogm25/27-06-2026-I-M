@@ -1,0 +1,534 @@
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --sky:#5BC8DC;
+  --sky2:#3AB5CC;
+  --sky-light:#B8EEF7;
+  --gold:#C8A84B;
+  --gold2:#E8D080;
+  --white:#FEFEFE;
+  --cream:#F8F5F0;
+  --paper:#F5F2EC;
+  --ink:#2A2A2A;
+  --rose:#E8607A;
+  --book-w:780px;
+  --book-h:560px;
+  --spine-w:30px;
+}
+
+html,body{
+  width:100%;height:100%;
+  overflow:hidden;
+  background:linear-gradient(135deg,#c9dce8 0%,#b8ccd8 50%,#c5d5e0 100%);
+  font-family:'Patrick Hand',cursive;
+}
+
+/* ── SCENE ── */
+#scene{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  perspective:2400px;
+}
+
+#book{
+  position:relative;
+  width:var(--book-w);
+  height:var(--book-h);
+  transform-style:preserve-3d;
+  filter:drop-shadow(0 20px 50px rgba(0,0,0,0.35));
+}
+
+/* ── SPINE ── */
+#spine{
+  position:absolute;
+  left:0;top:0;
+  width:var(--spine-w);height:100%;
+  background:linear-gradient(to right,#0D5A70,#1A8FAA,#0D5A70);
+  border-radius:10px 0 0 10px;
+  z-index:300;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:inset -4px 0 10px rgba(0,0,0,0.4),3px 0 8px rgba(0,0,0,0.25);
+}
+.spine-label{
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font-family:'Caveat',cursive;font-size:0.72rem;
+  color:rgba(210,245,255,0.6);letter-spacing:2px;
+}
+
+/* ── PAGES ── */
+.page{
+  position:absolute;
+  left:var(--spine-w);top:0;
+  width:calc(100% - var(--spine-w));height:100%;
+  transform-style:preserve-3d;
+  transform-origin:left center;
+  transition:transform 0.9s cubic-bezier(0.645,0.045,0.355,1.000);
+}
+.page.flipped{transform:rotateY(-180deg);}
+
+.page-front,.page-back{
+  position:absolute;inset:0;
+  backface-visibility:hidden;
+  overflow:hidden;
+}
+.page-front{border-radius:0 10px 10px 0;box-shadow:4px 0 22px rgba(0,0,0,0.2);}
+.page-back{transform:rotateY(180deg);border-radius:10px 0 0 10px;box-shadow:-4px 0 22px rgba(0,0,0,0.2);}
+
+.page:nth-child(2){z-index:10;}
+.page:nth-child(3){z-index:9;}
+.page:nth-child(4){z-index:8;}
+.page:nth-child(5){z-index:7;}
+
+/* ══════════════════════════════════════════
+   PORTADA — watercolour romántica
+══════════════════════════════════════════ */
+#cover{
+  width:100%;height:100%;
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:clamp(6px,1.5vh,12px);
+  padding:30px 44px 44px;
+  border-radius:0 10px 10px 0;
+  background:
+    radial-gradient(ellipse 55% 40% at 50% 50%,rgba(255,255,255,0.90) 0%,transparent 100%),
+    radial-gradient(ellipse 60% 42% at 5% 15%,rgba(60,180,210,0.60) 0%,transparent 65%),
+    radial-gradient(ellipse 52% 38% at 95% 10%,rgba(90,205,175,0.52) 0%,transparent 60%),
+    radial-gradient(ellipse 55% 45% at 4% 82%,rgba(40,120,195,0.55) 0%,transparent 62%),
+    radial-gradient(ellipse 52% 42% at 96% 85%,rgba(65,175,168,0.52) 0%,transparent 58%),
+    radial-gradient(ellipse 40% 32% at 50% 95%,rgba(50,140,205,0.40) 0%,transparent 55%),
+    radial-gradient(ellipse 36% 30% at 75% 48%,rgba(85,195,185,0.30) 0%,transparent 55%),
+    radial-gradient(ellipse 34% 28% at 25% 52%,rgba(60,168,212,0.28) 0%,transparent 55%),
+    linear-gradient(155deg,#98DDD6 0%,#C2EEE8 22%,#E5F8F5 46%,#B4E4F2 72%,#88C8E8 100%);
+}
+
+/* gold speckle */
+#cover::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle,rgba(200,168,75,0.65) 1px,transparent 1px),
+    radial-gradient(circle,rgba(200,168,75,0.40) 1px,transparent 1px),
+    radial-gradient(circle,rgba(200,168,75,0.30) 0.5px,transparent 0.5px);
+  background-size:34px 34px,20px 20px,14px 14px;
+  background-position:6px 10px,17px 5px,8px 18px;
+  pointer-events:none;opacity:0.5;
+}
+
+/* soft oval ring */
+#cover::after{
+  content:'';position:absolute;
+  top:5.5%;bottom:5.5%;left:9%;right:9%;
+  border:1.5px solid rgba(255,255,255,0.7);
+  pointer-events:none;
+  box-shadow:0 0 35px rgba(255,255,255,0.4) inset;
+}
+
+/* decorative top banner strip */
+.cov-ribbon{
+  position:absolute;top:0;left:0;right:0;height:7px;
+  background:linear-gradient(to right,var(--sky2),var(--sky),var(--sky-light),var(--sky),var(--sky2));
+  opacity:0.55;
+}
+.cov-ribbon-b{
+  position:absolute;bottom:0;left:0;right:0;height:7px;
+  background:linear-gradient(to right,var(--sky2),var(--sky),var(--sky-light),var(--sky),var(--sky2));
+  opacity:0.55;
+}
+.cov-main{
+  font-family:'Schoolbell',cursive;
+  font-size:clamp(1.55rem,3.8vw,2.5rem);
+  color:#0E6880;
+  text-align:center;line-height:1.12;
+  position:relative;z-index:2;
+  text-shadow:0 1px 8px rgba(255,255,255,0.9),0 2px 12px rgba(70,180,210,0.22);
+  animation:floatY 3.6s ease-in-out infinite;
+}
+
+.cov-date{
+  font-family:'Reenie Beanie',cursive;
+  font-size:clamp(1rem,10vw,10rem);
+  line-height:1;
+  color:transparent;
+  background:linear-gradient(140deg,#0D6888 0%,#2BAAC5 30%,#80D8EA 55%,#2BAAC5 75%,#0A5A78 100%);
+  background-size:220% auto;
+  -webkit-background-clip:text;background-clip:text;
+  animation:shimmer 4s linear infinite, floatY 3.6s ease-in-out infinite;
+  filter:drop-shadow(0 3px 10px rgba(40,160,200,0.35));
+  position:relative;z-index:2;
+  letter-spacing:1px;
+}
+
+.cov-initials{
+  display:flex;align-items:center;gap:clamp(10px,3vw,20px);
+  position:relative;z-index:2;
+}
+.cov-initial{
+  font-family:'Reenie Beanie',cursive;
+  font-size:clamp(10rem,10vw,6.5rem);
+  line-height:1;
+  color:transparent;
+  background:linear-gradient(145deg,#1A7A96 0%,#3DBAD4 38%,#A0E0EC 58%,#3ABBD5 76%,#155E78 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;
+  animation:shimmer 4.5s linear infinite;
+  filter:drop-shadow(0 2px 8px rgba(50,155,200,0.35));
+}
+.cov-heart-sep{
+  font-family:'Caveat',cursive;
+  font-size:clamp(1.6rem,4vw,2.6rem);
+  color:var(--rose);
+  animation:heartbeat 1.8s ease-in-out infinite;
+  filter:drop-shadow(0 2px 5px rgba(232,96,122,0.4));
+}
+
+.cov-band{
+  width:55%;height:1.5px;
+  background:linear-gradient(to right,transparent,rgba(180,145,55,0.65),transparent);
+  position:relative;z-index:2;
+}
+
+.cov-hint{
+  position:absolute;bottom:14px;right:18px;
+  font-family:'Caveat',cursive;font-size:0.82rem;
+  color:rgba(20,100,125,0.42);
+  animation:blink 2.4s ease-in-out infinite;z-index:2;
+}
+
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+@keyframes shimmer{0%{background-position:-200% center;}100%{background-position:200% center;}}
+@keyframes heartbeat{0%,100%{transform:scale(1);}50%{transform:scale(1.18);}}
+@keyframes blink{0%,100%{opacity:.3;}50%{opacity:.9;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* ══════════════════════════════════════════
+   INNER PAGES — notebook scrapbook style
+══════════════════════════════════════════ */
+.inner-page{
+  width:100%;height:100%;
+  position:relative;overflow:hidden;
+  background:var(--paper);
+  display:flex;flex-direction:column;
+  padding:0;
+}
+
+/* lined paper background */
+.inner-page::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(transparent,transparent 27px,rgba(170,205,220,0.35) 27px,rgba(170,205,220,0.35) 28px);
+  background-size:100% 28px;
+  pointer-events:none;z-index:0;
+}
+
+/* red margin line */
+.inner-page::after{
+  content:'';position:absolute;
+  top:0;bottom:0;left:52px;
+  width:1.5px;
+  background:rgba(220,100,100,0.3);
+  pointer-events:none;z-index:1;
+}
+
+/* spiral rings on left */
+.rings{
+  position:absolute;left:-10px;top:0;bottom:0;
+  width:22px;z-index:50;
+  display:flex;flex-direction:column;
+  justify-content:space-around;padding:16px 0;
+}
+.ring{
+  width:20px;height:20px;
+  border:3px solid #9BB;
+  border-radius:50%;
+  background:#DDE;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,0.2),0 1px 2px rgba(0,0,0,0.15);
+}
+
+/* page content area */
+.pg-body{
+  position:relative;z-index:2;
+  flex:1;display:flex;flex-direction:column;
+  padding:14px 22px 14px 62px;
+  gap:10px;overflow:hidden;
+}
+
+/* ── PAGE TITLE (crayon-style sky blue) ── */
+.pg-title{
+  font-family:'Schoolbell',cursive;
+  font-size:clamp(1.6rem,3.8vw,2.3rem);
+  color:var(--sky);
+  line-height:1;
+  position:relative;
+  /* crayon texture via text-shadow layers */
+  text-shadow:
+    1px 1px 0 rgba(91,200,220,0.5),
+    -1px -1px 0 rgba(91,200,220,0.3),
+    2px 0px 0 rgba(91,200,220,0.25),
+    0 2px 0 rgba(91,200,220,0.25),
+    3px 2px 4px rgba(0,0,0,0.08);
+  letter-spacing:1px;
+  transform:rotate(-1.5deg);
+  display:inline-block;
+  padding-bottom:4px;
+}
+
+/* wavy underline on title */
+.pg-title::after{
+  content:'';display:block;
+  height:3px;
+  background:linear-gradient(to right,var(--sky),var(--sky2),var(--sky));
+  border-radius:2px;
+  margin-top:3px;
+  opacity:0.55;
+}
+
+/* ── PHOTO ROW ── */
+.photo-row{
+  display:flex;gap:12px;
+  flex:0 0 auto;
+}
+
+/* polaroid frame */
+.pol{
+  flex:1;
+  background:#fff;
+  padding:7px 7px 26px;
+  box-shadow:2px 3px 12px rgba(0,0,0,0.14),0 1px 4px rgba(0,0,0,0.08);
+  position:relative;
+  transition:transform 0.2s ease,box-shadow 0.2s ease;
+  max-width:48%;
+}
+.pol:first-child{transform:rotate(-2.5deg);}
+.pol:last-child {transform:rotate(2deg);}
+.pol:hover{transform:scale(1.04) rotate(0deg)!important;z-index:20;box-shadow:4px 6px 20px rgba(0,0,0,0.2);}
+
+.pol-inner{
+  width:100%;
+  background:#EEE;
+  overflow:hidden;
+  position:relative;
+}
+
+.pol-img{width:100%;height:100%;object-fit:cover;display:block;}
+
+/* polaroid caption */
+.pol-cap{
+  position:absolute;bottom:4px;left:0;right:0;
+  text-align:center;
+  font-family:'Caveat',cursive;
+  font-size:clamp(0.62rem,1.3vw,0.78rem);
+  color:#666;padding:0 6px;
+}
+
+/* tape strip over polaroid top */
+.tape-strip{
+  position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+  width:44px;height:18px;
+  background:rgba(180,220,245,0.48);
+  border:1px solid rgba(160,205,235,0.32);
+  z-index:5;
+}
+
+/* ── PARAGRAPH AREA ── */
+.pg-text-area{
+  flex:1;
+  position:relative;
+}
+.pg-text-label{
+  text-align: center;
+  font-family:'Caveat',cursive;
+  font-size:clamp(0.68rem,1.4vw,0.82rem);
+  color:rgba(91,200,220,0.6);
+  letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:4px;
+}
+.pg-textarea{
+  width:100%;height:calc(100% - 22px);
+  border:none;outline:none;
+  background:transparent;
+  font-family:'Patrick Hand',cursive;
+  font-size:clamp(0.8rem,1.5vw,0.88rem);
+  color:var(--ink);
+  line-height:28px;  /* matches lined paper */
+  resize:none;
+  padding:0;
+}
+.pg-textarea::placeholder{color:dark;}
+
+/* decorative page number */
+.pg-num{
+  position:absolute;bottom:8px;
+  font-family:'Caveat',cursive;font-size:0.75rem;color:#bbb;
+  z-index:10;
+}
+.pg-num.r{right:18px;}
+.pg-num.l{left:62px;}
+
+/* little heart deco */
+.hdeco{
+  position:absolute;pointer-events:none;
+  color:var(--rose);opacity:0.22;
+  font-size:1.2rem;
+}
+
+/* washi tape horizontal */
+.washi-h{
+  position:absolute;height:14px;left:0;right:0;
+  opacity:0.45;pointer-events:none;
+}
+
+/* ── BACK COVER ── */
+#back-cover{
+  width:100%;height:100%;
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:clamp(10px,2vh,18px);
+  padding:40px;
+  border-radius:10px 0 0 10px;
+  background:
+    radial-gradient(ellipse 55% 40% at 50% 50%,rgba(255,255,255,0.85) 0%,transparent 100%),
+    radial-gradient(ellipse 60% 42% at 5% 15%,rgba(60,180,210,0.55) 0%,transparent 65%),
+    radial-gradient(ellipse 52% 38% at 95% 10%,rgba(90,205,175,0.48) 0%,transparent 60%),
+    radial-gradient(ellipse 55% 45% at 4% 82%,rgba(40,120,195,0.52) 0%,transparent 62%),
+    radial-gradient(ellipse 52% 42% at 96% 85%,rgba(65,175,168,0.50) 0%,transparent 58%),
+    linear-gradient(155deg,#98DDD6 0%,#C2EEE8 22%,#E5F8F5 46%,#B4E4F2 72%,#88C8E8 100%);
+}
+#back-cover::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle,rgba(200,168,75,0.6) 1px,transparent 1px),
+    radial-gradient(circle,rgba(200,168,75,0.35) 1px,transparent 1px);
+  background-size:34px 34px,20px 20px;
+  background-position:6px 10px,17px 5px;
+  pointer-events:none;opacity:0.45;
+}
+#back-cover::after{
+  content:'';position:absolute;
+  top:5.5%;bottom:5.5%;left:9%;right:9%;
+  border:1.5px solid rgba(255,255,255,0.7);
+  pointer-events:none;
+  box-shadow:0 0 35px rgba(255,255,255,0.4) inset;
+}
+.bc-ring{
+  width:clamp(50px,12vw,72px);height:clamp(50px,12vw,72px);
+  border-radius:50%;
+  border:2.5px solid rgba(91,200,220,0.5);
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(1.6rem,4vw,2.4rem);
+  color:var(--rose);
+  animation:heartbeat 1.8s ease-in-out infinite;
+  background:rgba(255,255,255,0.4);
+  box-shadow:0 0 20px rgba(91,200,220,0.3);
+  position:relative;z-index:2;
+}
+.bc-quote{
+  font-family:'Schoolbell',cursive;
+  font-size:clamp(1.1rem,2.8vw,1.65rem);
+  color:#0E6880;
+  line-height:1.4;text-align:center;
+  max-width:340px;position:relative;z-index:2;
+  text-shadow:0 1px 6px rgba(255,255,255,0.8);
+}
+.bc-band{
+  width:50%;height:1.5px;
+  background:linear-gradient(to right,transparent,rgba(180,145,55,0.6),transparent);
+  position:relative;z-index:2;
+}
+.bc-sig{
+  font-family:'Caveat',cursive;
+  font-size:clamp(0.85rem,1.9vw,1.05rem);
+  color:rgba(14,104,128,0.7);
+  position:relative;z-index:2;
+  letter-spacing:1px;
+}
+.bc-date{
+  font-family:'Reenie Beanie',cursive;
+  font-size:clamp(1.4rem,3.5vw,2.1rem);
+  color:rgba(14,104,128,0.55);
+  position:relative;z-index:2;
+}
+
+/* ── NAV ── */
+#dots{
+  position:fixed;bottom:clamp(56px,9vh,70px);
+  left:50%;transform:translateX(-50%);
+  display:flex;gap:9px;z-index:600;
+}
+.dot{
+  width:9px;height:9px;border-radius:50%;
+  background:rgba(20,100,125,0.22);
+  cursor:pointer;transition:all 0.3s;
+}
+.dot.active{background:rgba(20,100,125,0.72);transform:scale(1.35);}
+
+#nav{
+  position:fixed;bottom:clamp(12px,2.5vh,20px);
+  left:50%;transform:translateX(-50%);
+  display:flex;gap:14px;z-index:600;
+}
+.nav-btn{
+  background:rgba(18,104,130,0.82);
+  color:#E4F8FF;border:none;
+  padding:clamp(8px,1.5vh,11px) clamp(18px,4vw,26px);
+  border-radius:28px;
+  font-family:'Caveat',cursive;
+  font-size:clamp(0.9rem,2vw,1.1rem);
+  cursor:pointer;backdrop-filter:blur(6px);
+  transition:all 0.2s;-webkit-tap-highlight-color:transparent;
+}
+.nav-btn:hover:not(:disabled){background:rgba(10,80,105,1);transform:scale(1.06);}
+.nav-btn:disabled{opacity:0.28;cursor:default;}
+
+@media(max-width:600px){
+  :root{--spine-w:20px;}
+  .pg-title{font-size:1.4rem;}
+  .pol-cap{font-size:0.62rem;}
+}
+
+/* ── LIGHTBOX (foto ampliada al tocar) ── */
+.pol-img{cursor:zoom-in;}
+
+#lightbox{
+  position:fixed;inset:0;
+  background:rgba(10,20,25,0.88);
+  display:none;
+  align-items:center;justify-content:center;
+  z-index:9999;
+  padding:24px;
+  cursor:zoom-out;
+  animation:lb-fade 0.2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#lightbox.active{display:flex;}
+#lightbox img{
+  max-width:92vw;max-height:92vh;
+  width:auto;height:auto;
+  object-fit:contain;
+  border-radius:6px;
+  box-shadow:0 12px 45px rgba(0,0,0,0.55);
+  animation:lb-zoom 0.22s ease;
+}
+@keyframes lb-fade{from{opacity:0;}to{opacity:1;}}
+@keyframes lb-zoom{from{transform:scale(0.82);opacity:0;}to{transform:scale(1);opacity:1;}}
+/* ── TÍTULO ARRIBA DEL LIBRO ── */
+#page-title{
+  position:fixed;
+  top:clamp(10px,2.5vh,22px);
+  left:50%;
+  transform:translateX(-50%);
+  font-family:'Reenie Beanie',cursive;
+  font-size:200%
+  line-height:1;
+  color:transparent;
+  background:linear-gradient(145deg,#1A7A96 0%,#3DBAD4 38%,#A0E0EC 58%,#3ABBD5 76%,#155E78 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  animation:shimmer 4.5s linear infinite;
+  filter:drop-shadow(0 2px 8px rgba(50,155,200,0.35));
+  text-align:center;
+  letter-spacing:1px;
+  z-index:500;
+  pointer-events:none;
+}
